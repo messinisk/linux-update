@@ -44,6 +44,17 @@ jobs:
         run: |
           bash packaging/scripts/appimage.sh
 
+      - name: Build Repository
+        run: |
+          release/repository.sh stable
+
+      - name: Index Repository
+        run: |
+          release/repository.sh index stable
+        
+      - name: Sign Repository
+        run: |
+          release/repository.sh sign stable || true
       ######################################################################
       # Tests
       ######################################################################
