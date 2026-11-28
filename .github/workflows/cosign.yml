@@ -45,13 +45,15 @@ jobs:
 
       - name: Discover artifacts
         run: |
-          VERSION=$(<version.txt)
+          VERSION="${GITHUB_REF_NAME#v}"
 
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
           echo "DEB=$(find dist/v${VERSION} -name '*.deb' | head -n1)" >> "$GITHUB_ENV"
           echo "RPM=$(find dist/v${VERSION} -name '*.rpm' | head -n1)" >> "$GITHUB_ENV"
           echo "APPIMAGE=$(find dist/v${VERSION} -name '*.AppImage' | head -n1)" >> "$GITHUB_ENV"
+
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
       #################################################################
       # DEB
