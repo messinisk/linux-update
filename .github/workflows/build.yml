@@ -71,6 +71,15 @@ jobs:
 
     - name: Build AppImage
       run: bash packaging/scripts/appimage.sh
+    
+    - name: Debug AppImage
+      run: |
+        echo "===== DIST ====="
+        find dist -type f | sort
+
+        echo
+        echo "===== APPIMAGE ====="
+        find . -name "*.AppImage" | sort
 
     - name: Run packaging tests
       run: |
