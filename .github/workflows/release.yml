@@ -124,6 +124,19 @@ jobs:
             provenance.json \
             --output-signature provenance.json.sig
 
+
+      - name: Generate Release Notes
+        run: |
+
+          VERSION="${GITHUB_REF_NAME#v}"
+
+          sed \
+            -e "s/@VERSION@/${VERSION}/g" \
+            -e "s/@TAG@/${GITHUB_REF_NAME}/g" \
+            release-notes.md.in \
+            > release-notes.md
+
+
       ######################################################################
       # Release
       ######################################################################
