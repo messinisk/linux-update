@@ -87,7 +87,7 @@ jobs:
       - name: Generate Provenance
         run: |
 
-          VERSION=$(cat version.txt)
+          VERSION="${GITHUB_REF_NAME#v}"
 
           DEB=$(find dist -name "*.deb" | head -n1)
           RPM=$(find dist -name "*.rpm" | head -n1)
