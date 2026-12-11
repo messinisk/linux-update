@@ -141,33 +141,34 @@ run_self_update() {
 
     echo "Release signature OK"
 
-    ###############################################################################
-    # Detect package manager
-    ###############################################################################
+###############################################################################
+# Select package type
+###############################################################################
 
-    if command -v apt >/dev/null 2>&1
-    then
+case "$PACKAGE_MANAGER" in
+
+    apt)
 
         PACKAGE="linux-update_${LATEST_VERSION}.deb"
+        ;;
 
-    elif command -v dnf >/dev/null 2>&1 \
-    || command -v rpm >/dev/null 2>&1
-    then
-
-        PACKAGE="linux-update-${LATEST_VERSION}-1.noarch.rpm"
-
-    elif command -v zypper >/dev/null 2>&1
-    then
+    dnf)
 
         PACKAGE="linux-update-${LATEST_VERSION}-1.noarch.rpm"
+        ;;
 
-    else
+    zypper)
+
+        PACKAGE="linux-update-${LATEST_VERSION}-1.noarch.rpm"
+        ;;
+
+    *)
 
         echo "Unsupported distribution"
         return 1
+        ;;
 
-    fi
-
+esac
     ###############################################################################
     # Download package
     ###############################################################################

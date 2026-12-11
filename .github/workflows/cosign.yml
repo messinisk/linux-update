@@ -71,9 +71,9 @@ jobs:
       - name: Sign DEB
         run: |
           cosign sign-blob \
-            --yes \
-            --output-signature "${DEB}.sig" \
-            "$DEB"
+          --yes \
+          --bundle "${DEB}.sigstore.json" \
+          "$DEB"
 
       #################################################################
       # RPM
@@ -82,9 +82,9 @@ jobs:
       - name: Sign RPM
         run: |
           cosign sign-blob \
-            --yes \
-            --output-signature "${RPM}.sig" \
-            "$RPM"
+          --yes \
+          --bundle "${RPM}.sigstore.json" \
+          "$RPM"
 
       #################################################################
       # APPIMAGE
@@ -93,19 +93,19 @@ jobs:
       - name: Sign AppImage
         run: |
           cosign sign-blob \
-            --yes \
-            --output-signature "${APPIMAGE}.sig" \
-            "$APPIMAGE"
+          --yes \
+          --bundle "${APPIMAGE}.sigstore.json" \
+          "$APPIMAGE"
 
       - name: Verify signatures
         run: |
-          test -f "${DEB}.sig"
-          test -f "${RPM}.sig"
-          test -f "${APPIMAGE}.sig"
+          test -f "${DEB}.sigstore.json"
+          test -f "${RPM}.sigstore.json"
+          test -f "${APPIMAGE}.sigstore.json"
 
       - name: Upload signatures
         uses: actions/upload-artifact@v5
         with:
           name: cosign-signatures
           path: |
-            dist/**/*.sig
+            dist/**/*.sigstore.json

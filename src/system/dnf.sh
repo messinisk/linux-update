@@ -8,7 +8,7 @@ info_dnf() {
 
         show_package_menu "DNF Operations"
 
-        case "$?" in
+        case "$MENU_SELECTION" in
 
             1) update_dnf ;;
             2) upgrade_dnf ;;
