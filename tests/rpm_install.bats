@@ -1,16 +1,10 @@
 #!/usr/bin/env bats
 
 @test "rpm package contains executable" {
+    source tests/helpers/rpm_package.bash
 
-    VERSION=$(<version.txt)
+    RPM_FILE=$(get_rpm_file)
 
-    bash packaging/scripts/build-rpm.sh
-
-    RPM_FILE=$(
-        find "dist/v${VERSION}" \
-            -name "*.rpm" \
-            | head -n1
-    )
 
     [ -n "$RPM_FILE" ]
 

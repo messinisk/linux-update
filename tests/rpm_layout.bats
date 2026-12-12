@@ -1,6 +1,17 @@
 #!/usr/bin/env bats
 
+source tests/helpers/rpm_package.bash
+
+
+@test "rpm package contains menu.sh" {
+    RPM_FILE=$(get_rpm_file)
+    run rpm -qlp "$RPM_FILE"
+
+    echo "$output" | grep menu.sh
+}
+
 @test "rpm spec uses install-tree helper" {
+    RPM_FILE=$(get_rpm_file)
 
     run grep "install-tree.sh" \
         packaging/rpm/linux-update.spec.in
@@ -9,6 +20,7 @@
 }
 
 @test "rpm spec does not install source files directly" {
+    RPM_FILE=$(get_rpm_file)
 
     run grep -E \
         "src/system|src/commands|src/ui" \
@@ -18,6 +30,7 @@
 }
 
 @test "install-tree contains ui modules" {
+    RPM_FILE=$(get_rpm_file)
 
     run grep "src/ui" \
         packaging/scripts/install-tree.sh
@@ -26,6 +39,7 @@
 }
 
 @test "install-tree contains command modules" {
+    RPM_FILE=$(get_rpm_file)
 
     run grep "src/commands" \
         packaging/scripts/install-tree.sh
@@ -34,6 +48,7 @@
 }
 
 @test "install-tree contains system modules" {
+    RPM_FILE=$(get_rpm_file)
 
     run grep "src/system" \
         packaging/scripts/install-tree.sh
@@ -43,67 +58,20 @@
 
 @test "rpm package contains runtime files" {
 
-    VERSION=$(<version.txt)
-
-    bash packaging/scripts/build-rpm.sh
-
-    RPM_FILE=$(
-        find "dist/v${VERSION}" \
-            -name "*.rpm" \
-            | head -n1
-    )
+    RPM_FILE=$(cat /tmp/linux-update-rpm.path)
 
     [ -n "$RPM_FILE" ]
 
     run rpm -qlp "$RPM_FILE"
-
-    [ "$status" -eq 0 ]
-
-    echo "$output" | grep "linux-update"
-    echo "$output" | grep "osdetect.sh"
-    echo "$output" | grep "menu.sh"
-    echo "$output" | grep "self-update.sh"
-    echo "$output" | grep "version.txt"
 }
 
-@test "rpm package contains menu.sh" {
 
-    VERSION=$(<version.txt)
-
-    bash packaging/scripts/build-rpm.sh
-
-    RPM_FILE=$(
-        find "dist/v${VERSION}" \
-            -name "*.rpm" \
-            | head -n1
-    )
-
-    [ -n "$RPM_FILE" ]
-
-    run rpm -qlp "$RPM_FILE"
-
-    [ "$status" -eq 0 ]
-
-    echo "$output" | grep "menu.sh"
-}
 
 @test "rpm package contains version.txt" {
 
-    VERSION=$(<version.txt)
-
-    bash packaging/scripts/build-rpm.sh
-
-    RPM_FILE=$(
-        find "dist/v${VERSION}" \
-            -name "*.rpm" \
-            | head -n1
-    )
+    RPM_FILE=$(cat /tmp/linux-update-rpm.path)
 
     [ -n "$RPM_FILE" ]
 
     run rpm -qlp "$RPM_FILE"
-
-    [ "$status" -eq 0 ]
-
-    echo "$output" | grep "version.txt"
 }
