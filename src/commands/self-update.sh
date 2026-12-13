@@ -47,6 +47,7 @@ rollback_rpm() {
 
 
 run_self_update() {
+    
     local REPO
     local CURRENT_VERSION
     local LATEST_VERSION
@@ -150,16 +151,34 @@ case "$PACKAGE_MANAGER" in
     apt)
 
         PACKAGE="linux-update_${LATEST_VERSION}.deb"
+        if $PACKAGE
+        then
+            collect_success_metric "$PACKAGE"
+        else
+            collect_failure_metric "$PACKAGE"
+        fi
         ;;
 
     dnf)
 
         PACKAGE="linux-update-${LATEST_VERSION}-1.noarch.rpm"
+        if $PACKAGE
+        then
+            collect_success_metric "$PACKAGE"
+        else
+            collect_failure_metric "$PACKAGE"
+        fi
         ;;
 
     zypper)
 
         PACKAGE="linux-update-${LATEST_VERSION}-1.noarch.rpm"
+        if $PACKAGE
+        then
+            collect_success_metric "$PACKAGE"
+        else
+            collect_failure_metric "$PACKAGE"
+        fi
         ;;
 
     *)

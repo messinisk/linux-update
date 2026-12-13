@@ -32,10 +32,36 @@ metrics_count() {
     wc -l < "$METRICS_FILE"
 }
 
+
 metrics_status() {
 
     metrics_init
 
-    printf 'Metrics file: %s\n' "$METRICS_FILE"
-    printf 'Stored events: %s\n' "$(metrics_count)"
+    echo
+    echo "Metrics Status"
+    echo
+
+    echo "Metrics file: $METRICS_FILE"
+    echo "Stored events: $(metrics_count)"
+}
+
+metrics_view() {
+
+    metrics_init
+
+    echo
+    echo "Metrics Events"
+    echo
+
+    cat "$METRICS_FILE"
+}
+
+clear_metrics() {
+
+    metrics_init
+
+    : > "$METRICS_FILE"
+
+    echo
+    echo "Metrics cleared"
 }

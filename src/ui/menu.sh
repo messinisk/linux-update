@@ -42,7 +42,6 @@ show_main_menu() {
 
     while true
     do
-
         echo
         echo "linux-update"
         echo
@@ -51,8 +50,35 @@ show_main_menu() {
         echo "2) Self Update"
         echo "3) Version Information"
         echo "4) Verify Installation"
-        echo "5) Exit"
+        echo "5) Metrics"
+        echo "6) Exit"
         echo
+
+        read -rp "Selection: " option
+
+        case "$option" in
+            1|2|3|4|5|6)
+                MENU_SELECTION="$option"
+                return 0
+                ;;
+
+            *)
+                echo "Invalid selection"
+                ;;
+        esac
+    done
+}
+
+
+show_metrics_menu(){
+
+    while true
+    do
+        echo "1) Status"
+        echo "2) View Events"
+        echo "3) Generate Report"
+        echo "4) Clear Metrics"
+        echo "5) Back"
 
         read -rp "Selection: " option
 
@@ -64,13 +90,13 @@ show_main_menu() {
                 ;;
 
             *)
-                echo "Invalid selection"
-                ;;
+                    echo "Invalid selection"
+                    ;;
 
         esac
 
     done
-} 
+}
 
 show_selfupdate_menu() {
 

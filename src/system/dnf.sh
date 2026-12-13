@@ -22,17 +22,41 @@ info_dnf() {
 }
 
 update_dnf() {
-    sudo dnf update
+    if sudo dnf update
+    then
+        collect_success_metric "update"
+    else
+        collect_failure_metric "update"
+        return 1
+    fi
 }
 
 upgrade_dnf() {
-    sudo dnf upgrade -y
+    if sudo dnf upgrade -y
+    then
+        collect_success_metric "upgrade"
+    else
+        collect_failure_metric "upgrade"
+        return 1
+    fi
 }
 
 autoremove_dnf() {
-    sudo dnf autoremove -y
+    if sudo dnf autoremove -y
+    then
+        collect_success_metric "autoremove"
+    else
+        collect_failure_metric "autoremove"
+        return 1
+    fi
 }
 
 clean_dnf() {
-    sudo dnf clean all
+    if sudo dnf clean all
+    then
+        collect_success_metric "clean all"
+    else
+        collect_failure_metric "clean all"
+        return 1
+    fi
 }

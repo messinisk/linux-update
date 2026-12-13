@@ -43,7 +43,15 @@ info_apt() {
 ###############################################################################
 
 update_apt() {
-    sudo apt update
+
+    if sudo apt update
+    then
+        collect_success_metric "update"
+    else
+        collect_failure_metric "update"
+        return 1
+    fi
+    
 }
 
 ###############################################################################
@@ -51,7 +59,15 @@ update_apt() {
 ###############################################################################
 
 upgrade_apt() {
-    sudo apt full-upgrade
+
+    if sudo apt full-upgrade
+    then
+        collect_success_metric "full-upgrade"
+    else
+        collect_failure_metric "full-upgrade"
+        return 1
+    fi
+    
 }
 
 ###############################################################################
@@ -59,7 +75,14 @@ upgrade_apt() {
 ###############################################################################
 
 autoremove_apt() {
-    sudo apt autoremove
+    if sudo apt autoremove
+    then
+        collect_success_metric "autoremove"
+    else
+        collect_failure_metric "autoremove"
+        return 1
+    fi
+    
 }
 
 ###############################################################################
@@ -67,5 +90,13 @@ autoremove_apt() {
 ###############################################################################
 
 autoclean_apt() {
-    sudo apt autoclean
+    if sudo apt autoclean
+    then
+        collect_success_metric "autoclean"
+    else
+        collect_failure_metric "autoclean"
+        return 1
+    fi
+    
+
 }

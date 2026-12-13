@@ -24,17 +24,42 @@ info_zypper() {
 
 
 update_zypper() {
-    sudo zypper refresh
+    if sudo zypper refresh
+    then
+        collect_success_metric "refresh"
+    else
+        collect_failure_metric "refresh"
+        return 1
+    fi
 }
 
 upgrade_zypper() {
-    sudo zypper update -y
+    if sudo zypper update -y
+    then
+        collect_success_metric "update"
+    else
+        collect_failure_metric "update"
+        return 1
+    fi
 }
 
 autoremove_zypper() {
-    sudo zypper packages --orphaned
+    if sudo zypper packages --orphaned
+    then
+        collect_success_metric "autoremove"
+    else
+        collect_failure_metric "autoremove"
+        return 1
+    fi
 }
 
 clean_zypper() {
     sudo zypper clean --all
+    if sudo zypper clean --all
+    then
+        collect_success_metric "clean"
+    else
+        collect_failure_metric "clean"
+        return 1
+    fi
 }

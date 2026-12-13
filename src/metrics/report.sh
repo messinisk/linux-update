@@ -6,26 +6,52 @@ generate_report() {
     metrics_init
 
     local total
-    local success
-    local failure
 
     total=$(metrics_count)
 
-    success=$(
-        grep -c '"result":"success"' \
-        "$METRICS_FILE" 2>/dev/null || true
-    )
+    echo "Metrics Report"
+    echo
+    echo "Total Events: $total"
+    echo
+    echo "Command Reliability"
+    echo
 
-    failure=$(
-        grep -c '"result":"failure"' \
-        "$METRICS_FILE" 2>/dev/null || true
-    )
+    awk '
+    {
+        command=""; result="";
 
-    cat <<EOF
-Metrics Report
+        if (match($0, /"command":"[^"]+"/)) {
+            command=substr($0, RSTART+11, RLENGTH-12);
+        }
 
-Total Events: $total
-Success: $success
-Failure: $failure
-EOF
+        if (match($0, /"result":"[^"]+"/)) {
+            result=substr($0, RSTART+10, RLENGTH-11);
+        }
+
+        if (command != "" && result == "success")
+            success[command]++;
+
+        if (command != "" && result == "failure")
+            failure[command]++;
+    }
+
+    END {
+
+        for (cmd in success)
+            commands[cmd]=1;
+
+        for (cmd in failure)
+            commands[cmd]=1;
+
+        for (cmd in commands) {
+
+            s = success[cmd] + 0;
+            f = failure[cmd] + 0;
+
+            printf "%s\n", cmd;
+            printf "    success: %d\n", s;
+            printf "    failure: %d\n\n", f;
+        }
+    }
+    ' "$METRICS_FILE"
 }

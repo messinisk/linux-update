@@ -22,3 +22,16 @@ collect_failure_metric() {
 
     collect_command_metric "$command" "failure"
 }
+
+collect_operation_result() {
+
+    local command="$1"
+    local status="$2"
+
+    if [ "$status" -eq 0 ]
+    then
+        collect_success_metric "$command"
+    else
+        collect_failure_metric "$command"
+    fi
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 run_verify() {
-
+    
     echo
     echo "Verification"
     echo

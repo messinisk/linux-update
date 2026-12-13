@@ -69,6 +69,18 @@ source "$COMMAND_DIR/verify.sh"
 # shellcheck disable=SC1091
 source "$COMMAND_DIR/help.sh"
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+
+# shellcheck disable=SC1091
+source "$PROJECT_DIR/src/metrics/metrics.sh"
+
+# shellcheck disable=SC1091
+source "$PROJECT_DIR/src/metrics/collector.sh"
+
+# shellcheck disable=SC1091
+source "$PROJECT_DIR/src/metrics/report.sh"
+
 ###############################################################################
 # CLI commands
 ###############################################################################
@@ -152,35 +164,84 @@ do
                     ;;
 
             esac
-
+            ;;
+        
+        
+        
+        
+        2) 
+            if run_self_update
+            then
+                collect_success_metric "self-update"
+            else
+                collect_failure_metric "self-update"
+            fi
+        
             ;;
 
-        2)
-
-            run_self_update
-            ;;
 
         3)
 
-            show_version
+            if show_version
+            then
+                collect_success_metric "show_version"
+            else
+                collect_failure_metric "show_version"
+            fi
+        
             ;;
 
         4)
 
-            run_verify
+            if run_verify
+            then
+                collect_success_metric "run_verify"
+            else
+                collect_failure_metric "run_verify"
+            fi
             ;;
+            
 
         5)
+            while true
+            do
+                show_metrics_menu
 
+                case "$MENU_SELECTION" in
+
+                    1)
+                        metrics_status
+                        ;;
+
+                    2)
+                        metrics_view
+                        ;;
+
+                    3)
+                        generate_report
+                        ;;
+
+                    4)
+                        clear_metrics
+                        ;;
+
+                    5)
+                        break
+                        ;;
+
+                esac
+
+            done
+            ;;
+
+        6)
             echo "Goodbye."
             exit 0
             ;;
-
         *)
-
             echo "Invalid selection"
             ;;
-
     esac
+
 
 done
