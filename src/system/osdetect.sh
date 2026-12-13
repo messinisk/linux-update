@@ -4,7 +4,6 @@ detect_package_manager() {
 
 	if command -v apt >/dev/null 2>&1; then
 		# shellcheck disable=SC2034
-		PACKAGE_MANAGER="apt"
 		if PACKAGE_MANAGER="apt"
 		then
 			collect_success_metric "apt"
@@ -16,7 +15,6 @@ detect_package_manager() {
 
 	elif command -v dnf >/dev/null 2>&1; then
 		# shellcheck disable=SC2034
-		PACKAGE_MANAGER="dnf"
 		if PACKAGE_MANAGER="dnf"
 		then
 			collect_success_metric "dnf"
@@ -27,7 +25,6 @@ detect_package_manager() {
 
 	elif command -v zypper >/dev/null 2>&1; then
 		# shellcheck disable=SC2034
-		PACKAGE_MANAGER="zypper"
 		if PACKAGE_MANAGER="zypper"
 		then
 			collect_success_metric "zypper"
