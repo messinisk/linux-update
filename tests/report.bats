@@ -21,7 +21,7 @@ setup() {
     echo "$output" | grep "Total Events: 2"
 }
 
-@test "report shows success count" {
+@test "report shows successful command" {
 
     record_metric "update" "success"
 
@@ -29,10 +29,11 @@ setup() {
 
     [ "$status" -eq 0 ]
 
-    echo "$output" | grep "Success: 1"
+    echo "$output" | grep "update"
+    echo "$output" | grep "success: 1"
 }
 
-@test "report shows failure count" {
+@test "report shows failed command" {
 
     record_metric "verify" "failure"
 
@@ -40,5 +41,6 @@ setup() {
 
     [ "$status" -eq 0 ]
 
-    echo "$output" | grep "Failure: 1"
+    echo "$output" | grep "verify"
+    echo "$output" | grep "failure: 1"
 }
