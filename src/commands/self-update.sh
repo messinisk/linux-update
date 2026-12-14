@@ -151,34 +151,19 @@ case "$PACKAGE_MANAGER" in
     apt)
 
         PACKAGE="linux-update_${LATEST_VERSION}.deb"
-        if $PACKAGE
-        then
-            collect_success_metric "$PACKAGE"
-        else
-            collect_failure_metric "$PACKAGE"
-        fi
+        collect_failure_metric "self-update"
         ;;
 
     dnf)
 
         PACKAGE="linux-update-${LATEST_VERSION}-1.noarch.rpm"
-        if $PACKAGE
-        then
-            collect_success_metric "$PACKAGE"
-        else
-            collect_failure_metric "$PACKAGE"
-        fi
+        collect_failure_metric "self-update"
         ;;
 
     zypper)
 
         PACKAGE="linux-update-${LATEST_VERSION}-1.noarch.rpm"
-        if $PACKAGE
-        then
-            collect_success_metric "$PACKAGE"
-        else
-            collect_failure_metric "$PACKAGE"
-        fi
+        collect_failure_metric "self-update"
         ;;
 
     *)

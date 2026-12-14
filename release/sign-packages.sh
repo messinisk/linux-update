@@ -185,7 +185,25 @@ gpg \
     --verify \
     SHA256SUMS.asc \
     SHA256SUMS
+if ! gpg \
+       --verify \
+       "$TMPDIR/SHA256SUMS.asc" \
+       "$TMPDIR/SHA256SUMS"
+then
+    collect_failure_metric \
+        "self-update" \
+        "signature-failed"
 
+    return 1
+fi
+if ! sudo dpkg -i "$TMPDIR/$PACKAGE"
+then
+    collect_failure_metric \
+        "self-update" \
+        "install-failed"
+
+    rollback_deb
+fi
 echo "Signature verification OK"
 ###############################################################################
 # Step 7

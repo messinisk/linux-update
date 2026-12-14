@@ -14,6 +14,7 @@ record_metric() {
 
     local command="$1"
     local result="$2"
+    local reason="${3:-none}"
 
     local timestamp
     timestamp=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
@@ -21,7 +22,7 @@ record_metric() {
     metrics_init
 
     printf '%s\n' \
-    "{\"timestamp\":\"${timestamp}\",\"command\":\"${command}\",\"result\":\"${result}\"}" \
+    "{\"timestamp\":\"${timestamp}\",\"distribution\":\"${DISTRO_ID}\",\"package_manager\":\"${PACKAGE_MANAGER}\",\"linux_update_version\":\"${VERSION}\",\"command\":\"${command}\",\"result\":\"${result}\"}" \
     >> "$METRICS_FILE"
 }
 

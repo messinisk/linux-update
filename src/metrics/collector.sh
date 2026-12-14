@@ -19,10 +19,13 @@ collect_success_metric() {
 collect_failure_metric() {
 
     local command="$1"
+    local reason="${2:-unknown}"
 
-    collect_command_metric "$command" "failure"
+    record_metric \
+        "$command" \
+        "failure" \
+        "$reason"
 }
-
 collect_operation_result() {
 
     local command="$1"

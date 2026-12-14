@@ -30,3 +30,12 @@ MENU
 EOF
 
 }
+record_dependency_check() {
+
+    local dependency="$1"
+    local result="$2"
+
+    record_metric \
+        "dependency:${dependency}" \
+        "$result"
+}
