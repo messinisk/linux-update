@@ -196,6 +196,7 @@ then
 
     return 1
 fi
+ # shellcheck disable=SC2153
 if ! sudo dpkg -i "$TMPDIR/$PACKAGE"
 then
     collect_failure_metric \

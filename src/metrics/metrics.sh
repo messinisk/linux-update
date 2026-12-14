@@ -14,6 +14,7 @@ record_metric() {
 
     local command="$1"
     local result="$2"
+    # shellcheck disable=SC2034
     local reason="${3:-none}"
 
     local timestamp
