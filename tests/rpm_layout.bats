@@ -1,17 +1,25 @@
 #!/usr/bin/env bats
 
-source tests/helpers/rpm_package.bash
-
+setup() {
+    source tests/helpers/rpm_package.bash
+    RPM_FILE=$(get_rpm_file)
+}
 
 @test "rpm package contains menu.sh" {
-    RPM_FILE=$(get_rpm_file)
+
+    echo "RPM_FILE=$RPM_FILE"
+
     run rpm -qlp "$RPM_FILE"
+
+    echo "STATUS=$status"
+
+    echo "$output"
 
     echo "$output" | grep menu.sh
 }
 
 @test "rpm spec uses install-tree helper" {
-    RPM_FILE=$(get_rpm_file)
+    
 
     run grep "install-tree.sh" \
         packaging/rpm/linux-update.spec.in
@@ -20,7 +28,7 @@ source tests/helpers/rpm_package.bash
 }
 
 @test "rpm spec does not install source files directly" {
-    RPM_FILE=$(get_rpm_file)
+    
 
     run grep -E \
         "src/system|src/commands|src/ui" \
@@ -30,7 +38,7 @@ source tests/helpers/rpm_package.bash
 }
 
 @test "install-tree contains ui modules" {
-    RPM_FILE=$(get_rpm_file)
+    
 
     run grep "src/ui" \
         packaging/scripts/install-tree.sh
@@ -39,7 +47,7 @@ source tests/helpers/rpm_package.bash
 }
 
 @test "install-tree contains command modules" {
-    RPM_FILE=$(get_rpm_file)
+    
 
     run grep "src/commands" \
         packaging/scripts/install-tree.sh
@@ -48,7 +56,7 @@ source tests/helpers/rpm_package.bash
 }
 
 @test "install-tree contains system modules" {
-    RPM_FILE=$(get_rpm_file)
+    
 
     run grep "src/system" \
         packaging/scripts/install-tree.sh
@@ -58,7 +66,7 @@ source tests/helpers/rpm_package.bash
 
 @test "rpm package contains runtime files" {
 
-    RPM_FILE=$(cat /tmp/linux-update-rpm.path)
+    
 
     [ -n "$RPM_FILE" ]
 
@@ -69,7 +77,8 @@ source tests/helpers/rpm_package.bash
 
 @test "rpm package contains version.txt" {
 
-    RPM_FILE=$(cat /tmp/linux-update-rpm.path)
+    
+
 
     [ -n "$RPM_FILE" ]
 

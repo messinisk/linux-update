@@ -1,11 +1,11 @@
 #!/usr/bin/env bats
 
-@test "rpm package contains executable" {
+setup() {
     source tests/helpers/rpm_package.bash
-
     RPM_FILE=$(get_rpm_file)
+}
 
-
+@test "rpm package contains executable" {
     [ -n "$RPM_FILE" ]
 
     run rpm -qlp "$RPM_FILE"
